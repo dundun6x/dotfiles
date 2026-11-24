@@ -1,13 +1,11 @@
-#
-# ~/.bashrc
-#
-
 export HOST_IP=$(ip route | awk '/default/ {print $3; exit}')
 export PROXY_VSCODE="/home/{{ .owner }}/.local/shim/proxy-code"
 
 export PATH="$HOME/.local/shim:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 export EDITOR="wrap-code"
 export VISUAL="wrap-code"
+
+export AI_DIR="/home/{{ .owner }}/garden/ai-hub"
 
 # If not running interactively, do nothing
 [[ $- != *i* ]] && return 0
@@ -16,18 +14,16 @@ PS1='[\u@\h \W]\$ '
 
 shellrc_dir="$HOME/.config/shellrc"
 
-source "$shellrc_dir/core.sh"
-alias r=core-reload
-alias be=core-be
-alias c=clear
-
+source "$shellrc_dir/lib.sh"
 source "$shellrc_dir/workspace.sh"
+alias r=ws-reload
 alias j=ws-jump
 alias s=ws-source
 alias l=ws-load
 # Short options are '-alhmU'
 alias ll='eza --all --long --header --modified --created \
   --time-style="+%Y-%m-%d %H:%M"'
+alias c=clear
 
 source "$shellrc_dir/file.sh"
 alias share=share-add
@@ -38,10 +34,16 @@ alias own='sudo chown -R $USER'
 source "$shellrc_dir/proxy.sh"
 source "$shellrc_dir/git.sh"
 
+{{- if has "wheel" .groups }}
+
+source "$shellrc_dir/sudo.sh"
+alias be=sudo-be
+
+{{- end }}
+
 {{- if eq .chezmoi.username .owner }}
 
 source "$shellrc_dir/owner.sh"
 init-proxy-vscode
-alias pi=owner-pi
 
 {{- end }}

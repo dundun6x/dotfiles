@@ -1,6 +1,7 @@
 {{- $path := promptStringOnce . "path" "The path of the dotfiles" -}}
 {{- $owner := promptStringOnce . "owner" "The username of the owner" -}}
 {{- $agent := promptStringOnce . "agent" "The username of the agent" -}}
+{{- $groups := output "id" "-Gn" | trim | splitList " " -}}
 
 sourceDir = {{ $path | quote }}
 
@@ -8,3 +9,4 @@ sourceDir = {{ $path | quote }}
   path = {{ $path | quote }}
   owner = {{ $owner | quote }}
   agent = {{ $agent | quote }}
+  groups = {{ $groups | toToml }}

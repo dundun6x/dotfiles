@@ -1,0 +1,21 @@
+sudo-be() {
+  sudo -iu "${1-root}"
+}
+
+sudo-all() {
+  sudo -iu root -- "$@"
+  sudo -iu {{ .owner }} -- "$@"
+  sudo -iu {{ .agent }} -- "$@"
+}
+
+agent-pi() {
+  local shell
+  shell=$(getent passwd {{ .agent }} | cut -d: -f7)
+  sudo -Hu {{ .agent }} "$shell" -ilc '
+    exec pi "$@"
+  ' "$shell" "$@"
+}
+
+if [[ -n "$ZSH_VERSION" ]]; then
+  compdef _precommand core-all
+fi
