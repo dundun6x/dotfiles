@@ -1,0 +1,18 @@
+{{- if not (has "wheel" .groups) }}
+
+.config/shellrc/sudo.sh
+
+{{- end }}
+
+{{- if ne .chezmoi.username .owner }}
+
+.config/shellrc/owner.sh
+.local/shim/proxy-code
+
+{{- end }}
+
+{{- if ne .chezmoi.username .agent }}
+
+.pi
+
+{{- end }}

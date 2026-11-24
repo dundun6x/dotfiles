@@ -1,6 +1,13 @@
+ws-reload() {
+  chezmoi verify || chezmoi apply
+  cd "$HOME"
+  exec "$SHELL" -il
+  # NOTE: This does not unset exported variables (reopen terminal instead)
+}
+
 ws-jump() {
   local dir
-  dir="$(fzf --walker="dir,hidden" --walker-root="$HOME" --query="$*")"
+  dir="$(fzf --walker="dir,hidden" --walker-root="$HOME" --filter="$*" | head -n 1)"
   [[ -n "$dir" ]] && cd "$dir"
 }
 
