@@ -15,6 +15,9 @@ PS1='[\u@\h \W]\$ '
 shellrc_dir="$HOME/.config/shellrc"
 
 source "$shellrc_dir/lib.sh"
+alias this=this-source
+alias here='dirname "$(this)"'
+
 source "$shellrc_dir/workspace.sh"
 alias r=ws-reload
 alias j=ws-jump
