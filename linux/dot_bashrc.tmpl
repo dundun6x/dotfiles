@@ -1,9 +1,9 @@
 export HOST_IP=$(ip route | awk '/default/ {print $3; exit}')
-export PROXY_VSCODE="/home/{{ .owner }}/.local/shim/proxy-code"
+export PROXY_VSCODE="/home/{{ .owner }}/garden/multi-user/bin/proxy-code"
 
-export PATH="$HOME/.local/shim:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
-export EDITOR="wrap-code"
-export VISUAL="wrap-code"
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+export EDITOR="shim-code"
+export VISUAL="shim-code"
 
 export AI_DIR="/home/{{ .owner }}/garden/ai-hub"
 
