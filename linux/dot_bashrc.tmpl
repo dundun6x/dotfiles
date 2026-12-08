@@ -19,20 +19,18 @@ alias this=this-source
 alias here='dirname "$(this)"'
 
 source "$shellrc_dir/workspace.sh"
+alias c=clear
+alias e=ws-eza
 alias r=ws-reload
 alias j=ws-jump
-alias s=ws-source
+alias d=ws-dive
 alias l=ws-load
-# Short options are '-alhmU'
-alias ll='eza --all --long --header --modified --created \
-  --time-style="+%Y-%m-%d %H:%M"'
-alias c=clear
 
 source "$shellrc_dir/file.sh"
+alias own='sudo chown -R $USER'
 alias share=share-add
 alias sharerm=share-remove
 alias sharels=share-list
-alias own='sudo chown -R $USER'
 
 source "$shellrc_dir/proxy.sh"
 source "$shellrc_dir/git.sh"
