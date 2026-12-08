@@ -1,8 +1,8 @@
 export HOST_IP=$(ip route | awk '/default/ {print $3; exit}')
-export PROXY_VSCODE="/home/{{ .owner }}/.local/shim/proxy-code"
+export PROXY_VSCODE="/home/{{ .owner }}/garden/multi-user/bin/proxy-code"
 
+export EDITOR="shim-code"
+export VISUAL="shim-code"
 typeset -U path
-path=("$HOME/.local/shim" "$HOME/.local/bin" "$HOME/.cargo/bin" $path)
+path=("$HOME/.local/bin" "$HOME/.cargo/bin" $path)
 export PATH
-export EDITOR="wrap-code"
-export VISUAL="wrap-code"
