@@ -1,6 +1,7 @@
 git-log-n() {
-  local height="${1-10}"
-  git log -n "$height" --color --format="%C(auto)%h %s %d" "$@"
+  local height="$1"
+  (( $# > 0 )) && shift
+  git log ${height:+-n "$height"} --color --format="%C(auto)%h %s %d" "$@"
 }
 
 git-rebase-n() {
@@ -23,21 +24,26 @@ git-branch-remote-rename() {
     echo "usage: $cmd <old-name> <new-name>"
     return 1
   fi
-  git push origin "origin/$old:refs/heads/$new" && \
+  git push origin "origin/${old}:refs/heads/${new}" && \
   git push origin --delete "$old"
 }
 
+alias gh='cd "$(git rev-parse --show-toplevel)"'  # h for home
 alias gs='git status'
-alias gl='git-log-n'
-alias gh='cd "$(git rev-parse --show-toplevel)"'
+alias gln='git-log-n'
+alias gl='gln 10'
 
-alias ga='git add -A'
-alias gad='git add'
+alias ga='git add'
+alias gaa='git add -A'
 alias grm='git rm --cached'
 alias gmv='git mv'
 alias gr='git restore'
 alias grs='git restore --staged'
+alias grst='git restore --source="stash@{0}"'
 
+alias gst='git stash'
+alias gsp='git stash pop'
+alias gsd='git stash drop'
 alias gc='git commit'
 alias gcm='git commit -m'
 alias gca='git commit --amend'
